@@ -645,7 +645,7 @@ Ver semana del asesor</button>
     if(role==='management_viewer'||role==='sales_admin')return PEOPLE.map(p=>p.id);
     if(code==='jennifer')return ['eric','jennifer'];
     if(code==='eric')return ['eric','jennifer'];
-    /* Recepción ve todas las agendas, pero solo edita la suya. */
+    /* Recepción ve todas las agendas (Sebastián además puede editarlas). */
     if(role==='reception_staff')return PEOPLE.map(p=>p.id);
     return code?[code]:[];
   }
@@ -660,10 +660,11 @@ Ver semana del asesor</button>
     if(code===target)return true;
     /* Yorlenis y Yoselin editan todas las agendas. */
     if(role==='sales_admin')return true;
+    /* Sebastián (Recepción) también edita todas las agendas. */
+    if(code==='sebastian')return true;
     /* Jennifer edita la agenda de Eric y Eric la de Jennifer. */
     if(code==='jennifer'&&target==='eric')return true;
     if(code==='eric'&&target==='jennifer')return true;
-    /* Recepción solo edita su propia agenda. */
     return false;
   }
   function canEditSelectedCalendar(){
