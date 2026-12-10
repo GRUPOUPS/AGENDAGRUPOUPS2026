@@ -200,7 +200,7 @@
     if(c==='jennifer')          return {commercial:true,gups:true,commercialText:'Su agenda y la de Eric Guzmán. Puede ver y editar.'};
     if(c==='eric')              return {commercial:true,myReport:true,gups:true,commercialTitle:'Mi agenda',commercialText:'Su agenda y la de Jennifer Pineda. Puede ver y editar.'};
     if(c==='hector')            return {commercial:true,myReport:true,gups:true,commercialTitle:'Mi agenda',commercialText:'Sus actividades y las notas que le dejen.'};
-    if(r==='reception_staff')   return {commercial:true,reception:true,commercialText:'Consulta la agenda de todo el equipo. Edita solo la suya.'};
+    if(r==='reception_staff')   return {commercial:true,reception:true,commercialText:String(p?.person_code||'').toLowerCase()==='sebastian'?'Agenda comercial de todo el equipo. Puede ver y editar.':'Consulta la agenda de todo el equipo. Edita solo la suya.'};
     if(r==='seller'&&c)         return {commercial:true,gups:true,commercialTitle:'Mi agenda'};
     return null;
   }
